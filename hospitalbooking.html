@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Hospital Appointment Booking</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    padding: 20px;
+}
+
+.container {
+    width: 500px;
+    margin: auto;
+    background-color: #ffffff;
+    padding: 25px;
+    border: 2px solid #007BFF;
+    border-radius: 8px;
+}
+
+h1 {
+    text-align: center;
+    color: #007BFF;
+    margin-bottom: 5px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px;
+    width: 100%;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.logo {
+    display: block;
+    margin: 0 auto 10px auto;
+    width: 80px;
+}
+</style>
+</head>
+<body>
+
+<h1>City Hospital</h1>
+<h2>Appointment Booking Form</h2>
+
+<form id="hospitalForm">
+
+<label>1. Patient Name</label>
+<input type="text" id="patientName">
+<div class="error" id="nameError"></div>
+
+<label>2. Age</label>
+<input type="number" id="age">
+<div class="error" id="ageError"></div>
+
+<label>3. Phone Number</label>
+<input type="text" id="phone">
+<div class="error" id="phoneError"></div>
+
+<label>4. Department</label>
+<select id="department">
+    <option value="">Select Department</option>
+    <option>General Medicine</option>
+    <option>Cardiology</option>
+    <option>Orthopedics</option>
+    <option>Pediatrics</option>
+    <option>Neurology</option>
+    <option>ENT</option>
+    <option>Dermatology</option>
+</select>
+<div class="error" id="deptError"></div>
+
+<label>5. Appointment Date</label>
+<input type="date" id="apptDate">
+<div class="error" id="dateError"></div>
+
+<label>6. Time Slot</label>
+<select id="timeSlot">
+    <option value="">Select Time Slot</option>
+    <option>09:00 AM - 10:00 AM</option>
+    <option>10:00 AM - 11:00 AM</option>
+    <option>11:00 AM - 12:00 PM</option>
+    <option>01:00 PM - 02:00 PM</option>
+    <option>02:00 PM - 03:00 PM</option>
+</select>
+<div class="error" id="timeError"></div>
+
+<button type="submit">Book Appointment</button>
+</form>
+</div>
+
+<script>
+document.getElementById("hospitalForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("ageError").innerText = "";
+    document.getElementById("phoneError").innerText = "";
+    document.getElementById("deptError").innerText = "";
+    document.getElementById("dateError").innerText = "";
+    document.getElementById("timeError").innerText = "";
+
+    let name = document.getElementById("patientName").value.trim();
+    let age = parseInt(document.getElementById("age").value);
+    let phone = document.getElementById("phone").value.trim();
+    let dept = document.getElementById("department").value;
+    let date = document.getElementById("apptDate").value;
+    let time = document.getElementById("timeSlot").value;
+
+    let isValid = true;
+
+    if(!/^[A-Za-z\s]+$/.test(name)){
+        document.getElementById("nameError").innerText = "Name must contain letters only";
+        isValid = false;
+    }
+
+    if(isNaN(age) || age <= 0){
+        document.getElementById("ageError").innerText = "Age must be greater than 0";
+        isValid = false;
+    }
+
+    if(phone.length != 10 || (phone.indexOf("97") != 0 && phone.indexOf("98") != 0)){
+        document.getElementById("phoneError").innerText = "Phone must be 10 digits starting with 97 or 98";
+        isValid = false;
+    }
+
+    if(dept === ""){
+        document.getElementById("deptError").innerText = "Select a department";
+        isValid = false;
+    }
+
+    if(date === ""){
+        document.getElementById("dateError").innerText = "Select appointment date";
+        isValid = false;
+    } else {
+        let today = new Date();
+        let selectedDate = new Date(date);
+        today.setHours(0,0,0,0);
+        if(selectedDate < today){
+            document.getElementById("dateError").innerText = "Date cannot be in the past";
+            isValid = false;
+        }
+    }
+
+    if(time === ""){
+        document.getElementById("timeError").innerText = "Select a time slot";
+        isValid = false;
+    }
+
+    if(isValid){
+        alert("Appointment booked successfully for " + name + "!");
+        document.getElementById("hospitalForm").reset();
+    }
+});
+</script>
+
+</body>
+</html>

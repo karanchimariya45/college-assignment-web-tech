@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marksheet Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        .box {
+            border: 1px solid #000;
+            padding: 15px;
+            width: 400px;
+            margin: auto;
+            background-color: #fff;
+        }
+        input {
+            width: 95%;
+            padding: 4px;
+            margin-bottom: 8px;
+        }
+        button {
+            padding: 6px;
+            width: 100%;
+            margin-top: 5px;
+        }
+        h1 {
+            text-align: center;
+        }
+        p {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Student Marksheet Generator</h1>
+
+    <label>Student Name:</label><br>
+    <input type="text" id="name_karan"><br>
+
+    <label>Roll Number:</label><br>
+    <input type="number" id="roll_karan"><br>
+
+    <label>Marks in English:</label><br>
+    <input type="number" id="english_karan"><br>
+
+    <label>Marks in Math:</label><br>
+    <input type="number" id="math_karan"><br>
+
+    <label>Marks in Science:</label><br>
+    <input type="number" id="science_karan"><br>
+
+    <button onclick="generateMarksheet()">Generate Marksheet</button>
+
+    <h3>Marksheet:</h3>
+    <p>Total Marks: <span id="total_karan"></span></p>
+    <p>Percentage: <span id="percentage_karan"></span></p>
+    <p>Result: <span id="result_karan"></span></p>
+    <p>Grade: <span id="grade_karan"></span></p>
+</div>
+
+<script>
+function generateMarksheet() {
+    var name = document.getElementById("name_karan").value;
+    var roll = document.getElementById("roll_karan").value;
+    var eng = parseFloat(document.getElementById("english_karan").value);
+    var math = parseFloat(document.getElementById("math_karan").value);
+    var sci = parseFloat(document.getElementById("science_karan").value);
+
+    if(name=="" || roll=="" || isNaN(eng) || isNaN(math) || isNaN(sci)){
+        alert("All fields are required!");
+        return;
+    }
+    if(eng<0 || eng>100 || math<0 || math>100 || sci<0 || sci>100){
+        alert("Marks must be between 0 and 100!");
+        return;
+    }
+
+    var total = eng + math + sci;
+    var percentage = (total/300*100).toFixed(2);
+    var result = (eng>=40 && math>=40 && sci>=40) ? "Pass" : "Fail";
+    var grade = "";
+    if(result=="Fail") grade="Fail";
+    else if(percentage>=80) grade="A";
+    else if(percentage>=60) grade="B";
+    else grade="C";
+
+    document.getElementById("total_karan").innerText = total;
+    document.getElementById("percentage_karan").innerText = percentage + "%";
+    document.getElementById("result_karan").innerText = result;
+    document.getElementById("grade_karan").innerText = grade;
+}
+</script>
+
+</body>
+</html>

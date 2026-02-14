@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Entrance Exam Registration</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #f2f3f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1a1c1f;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], select {
+            width: 95%;
+            padding: 5px;
+            margin-top: 3px;
+            border: 1px solid #aaa;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px;
+            width: 100%;
+            background-color: #61696e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        #successMsg {
+            margin-top: 10px;
+            text-align: center;
+            color: green;
+        }
+
+        p.note {
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Entrance Exam Registration Form</h2>
+
+<label>Full Name:</label>
+<input type="text" id="fullname_karan" name="fullname_karan">
+<span class="error" id="err_name"></span>
+
+<label>Date of Birth:</label>
+<input type="date" id="dob_karan" name="dob_karan">
+<span class="error" id="err_dob"></span>
+
+<label>Age:</label>
+<input type="number" id="age_karan" name="age_karan">
+<span class="error" id="err_age"></span>
+
+<label>Phone Number:</label>
+<input type="text" id="phone_karan" name="phone_karan">
+<span class="error" id="err_phone"></span>
+
+<label>Email:</label>
+<input type="text" id="email_karan" name="email_karan">
+<span class="error" id="err_email"></span>
+
+<label>Gender:</label>
+<input type="radio" name="gender_karan" id="male_karan"> Male
+<input type="radio" name="gender_karan" id="female_karan"> Female
+<span class="error" id="err_gender"></span>
+
+<label>Exam Stream:</label>
+<select id="stream_karan" name="stream_karan">
+    <option value="">Select</option>
+    <option>Science</option>
+    <option>Management</option>
+    <option>Arts</option>
+</select>
+<span class="error" id="err_stream"></span>
+
+<br><br>
+<input type="checkbox" id="agree_karan" name="agree_karan"> I confirm all details are correct
+<span class="error" id="err_agree"></span>
+
+<br><br>
+<button type="submit" onclick="submitForm()">Submit</button>
+
+<p id="successMsg"></p>
+
+<script>
+function submitForm(){
+    let name = document.getElementById("fullname_karan").value.trim();
+    let dob = document.getElementById("dob_karan").value;
+    let age = document.getElementById("age_karan").value;
+    let phone = document.getElementById("phone_karan").value;
+    let email = document.getElementById("email_karan").value;
+    let stream = document.getElementById("stream_karan").value;
+    let agree = document.getElementById("agree_karan").checked;
+
+    let genders = document.getElementsByName("gender_karan");
+    let genderSelected = false;
+    for(let i=0; i<genders.length; i++){
+        if(genders[i].checked) genderSelected = true;
+    }
+
+    document.getElementById("err_name").innerText = "";
+    document.getElementById("err_dob").innerText = "";
+    document.getElementById("err_age").innerText = "";
+    document.getElementById("err_phone").innerText = "";
+    document.getElementById("err_email").innerText = "";
+    document.getElementById("err_gender").innerText = "";
+    document.getElementById("err_stream").innerText = "";
+    document.getElementById("err_agree").innerText = "";
+    document.getElementById("successMsg").innerText = "";
+
+    let ok = true;
+
+    if(name === "" || !/^[A-Za-z\s]+$/.test(name)){
+        document.getElementById("err_name").innerText = "Enter a valid name";
+        ok = false;
+    }
+
+    if(dob === ""){
+        document.getElementById("err_dob").innerText = "Select DOB";
+        ok = false;
+    }
+
+    if(age < 16 || age > 30){
+        document.getElementById("err_age").innerText = "Age must be 16-30";
+        ok = false;
+    }
+
+    if(phone.length != 10 || (phone.indexOf("97") != 0 && phone.indexOf("98") != 0)){
+        document.getElementById("err_phone").innerText = "Invalid phone number";
+        ok = false;
+    }
+
+    if(email.indexOf("@") === -1 || email.indexOf(".") === -1){
+        document.getElementById("err_email").innerText = "Invalid email";
+        ok = false;
+    }
+
+    if(!genderSelected){
+        document.getElementById("err_gender").innerText = "Select gender";
+        ok = false;
+    }
+
+    if(stream === ""){
+        document.getElementById("err_stream").innerText = "Select stream";
+        ok = false;
+    }
+
+    if(!agree){
+        document.getElementById("err_agree").innerText = "You must confirm details";
+        ok = false;
+    }
+
+    if(ok){
+        document.getElementById("successMsg").innerText = "Form submitted successfully! Page will refresh in 5 seconds.";
+        setTimeout(() => location.reload(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>

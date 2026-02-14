@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SIM Card Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f7;
+            padding: 20px;
+        }
+
+        .box {
+            width: 420px;
+            margin: auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 2px solid #0073e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0073e6;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"], input[type="date"], select {
+            width: 96%;
+            padding: 6px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px;
+            width: 100%;
+            background-color: #0073e6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:active {
+            background-color: #005bb5;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        #success_karan {
+            margin-top: 12px;
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+
+        select {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>SIM Card Registration</h2>
+
+    <label>Full Name:</label>
+    <input type="text" id="fullname_karan">
+    <div class="error" id="err_name_karan"></div>
+
+    <label>Citizenship Number:</label>
+    <input type="text" id="citizenship_karan">
+    <div class="error" id="err_citizen_karan"></div>
+
+    <label>SIM Type:</label>
+    <input type="radio" name="sim_karan" value="Prepaid"> Prepaid
+    <input type="radio" name="sim_karan" value="Postpaid"> Postpaid
+    <div class="error" id="err_sim_karan"></div>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob_karan">
+    <div class="error" id="err_dob_karan"></div>
+
+    <label>Nationality:</label>
+    <select id="nationality_karan">
+        <option value="">Select</option>
+        <option>Nepali</option>
+        <option>Indian</option>
+        <option>Bangladeshi</option>
+        <option>Pakistani</option>
+        <option>Others</option>
+    </select>
+    <div class="error" id="err_nationality_karan"></div>
+
+    <input type="checkbox" id="terms_karan"> Accept Terms & Conditions
+    <div class="error" id="err_terms_karan"></div>
+
+    <button type="button" onclick="submitForm()">Submit</button>
+
+    <p id="success_karan"></p>
+</div>
+
+<script>
+function submitForm() {
+    let ok = true;
+
+    document.getElementById("success_karan").innerText = "";
+    document.getElementById("err_name_karan").innerText = "";
+    document.getElementById("err_citizen_karan").innerText = "";
+    document.getElementById("err_sim_karan").innerText = "";
+    document.getElementById("err_dob_karan").innerText = "";
+    document.getElementById("err_nationality_karan").innerText = "";
+    document.getElementById("err_terms_karan").innerText = "";
+
+    let name = document.getElementById("fullname_karan").value.trim();
+    let citizen = document.getElementById("citizenship_karan").value.trim();
+    let sim = document.querySelector('input[name="sim_karan"]:checked');
+    let dob = document.getElementById("dob_karan").value;
+    let nationality = document.getElementById("nationality_karan").value;
+    let terms = document.getElementById("terms_karan").checked;
+
+    if(name == "" || !/^[A-Za-z\s]+$/.test(name)){
+        ok = false;
+        document.getElementById("err_name_karan").innerText = "Enter valid name";
+    }
+    if(citizen.length < 10){
+        ok = false;
+        document.getElementById("err_citizen_karan").innerText = "Citizenship must be at least 10 characters";
+    }
+    if(!sim){
+        ok = false;
+        document.getElementById("err_sim_karan").innerText = "Select SIM type";
+    }
+    if(dob == ""){
+        ok = false;
+        document.getElementById("err_dob_karan").innerText = "Select DOB";
+    } else {
+        let birthDate = new Date(dob);
+        let today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        let monthDiff = today.getMonth() - birthDate.getMonth();
+        if(monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())){
+            age--;
+        }
+        if(age < 18){
+            ok = false;
+            document.getElementById("err_dob_karan").innerText = "Age must be 18 or above";
+        }
+    }
+    if(nationality == ""){
+        ok = false;
+        document.getElementById("err_nationality_karan").innerText = "Select nationality";
+    }
+    if(!terms){
+        ok = false;
+        document.getElementById("err_terms_karan").innerText = "Accept terms";
+    }
+
+    if(ok){
+        document.getElementById("success_karan").innerText = "Form submitted successfully!";
+    }
+}
+</script>
+
+</body>
+</html>
